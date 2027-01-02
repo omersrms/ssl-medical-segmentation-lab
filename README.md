@@ -1,5 +1,7 @@
 # SSL Medical Segmentation Lab (Reproducible PyTorch Template)
 
+[![Synthetic Verification CI](https://github.com/omersrms/ssl-medical-segmentation-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/omersrms/ssl-medical-segmentation-lab/actions/workflows/ci.yml)
+
 A clean, modular, and strictly reproducible PyTorch research template for **confidence-aware semi-supervised medical image segmentation**, inspired by graduate research on mammogram lesion segmentation.
 
 > **Clinical Data Notice:** This repository contains **zero patient data or private clinical images**. All runnable verification scripts operate exclusively on synthetic 2D lesion phantoms to demonstrate methodology, calibration metrics, and multi-seed reproducibility.
@@ -22,12 +24,16 @@ pip install -r requirements.txt
 python src/demo_synthetic_eval.py
 ```
 
+### Continuous Verification
+GitHub Actions automatically runs `src/demo_synthetic_eval.py` on every push to `main` to verify deterministic multi-seed execution and metric integrity.
+
 ---
 
 ## Repository Structure
 
 ```text
 ssl-medical-segmentation-lab/
+├── .github/workflows/ci.yml
 ├── src/
 │   ├── reproducibility.py
 │   ├── metrics.py
